@@ -10,7 +10,7 @@ import { HttpClient } from '@angular/common/http';
 export class PedidoService {
 
 
-  private apiUrl = 'http://localhost:3002/api/produtos';
+  private apiUrl = 'https://api-pedidos-aromya.vercel.app/api/produtos';
 
   
   // Quantidade de potes por caixa
