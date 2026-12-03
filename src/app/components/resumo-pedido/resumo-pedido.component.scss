@@ -1,0 +1,362 @@
+.resumo-container {
+  width: 100%;
+}
+
+/* CARD PRINCIPAL */
+
+.resumo-card {
+  background: #1b1c1a;
+  border: 1px solid #30312d;
+  border-radius: 15px;
+  padding: 21px;
+}
+
+/* CABEÇALHO */
+
+.resumo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.section-label {
+  display: block;
+  color: #ddab54;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+.resumo-header h2 {
+  color: #f5f5f0;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.cart-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #30271f;
+  color: #ddab54;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+/* PEDIDO MÍNIMO */
+
+.pedido-minimo {
+  padding-bottom: 19px;
+  border-bottom: 1px solid #30312d;
+}
+
+.minimo-info {
+  display: flex;
+  justify-content: space-between;
+  color: #b7b8b0;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.minimo-info strong {
+  color: #ddab54;
+}
+
+.progress {
+  height: 7px;
+  background: #373833;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(
+    90deg,
+    #8d6828,
+    #ddab54
+  );
+  transition: width .3s;
+}
+
+.minimo-mensagem {
+  display: flex;
+  align-items: flex-start;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: #2b211b;
+  border: 1px solid #64412e;
+  color: #ddab54;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.minimo-mensagem i {
+  font-size: 17px;
+}
+
+.minimo-mensagem.minimo-atingido {
+  background: #1d2a20;
+  border-color: #365c3d;
+  color: #9bd2a4;
+}
+
+/* LISTA */
+
+.lista-pedido {
+  padding: 16px 0;
+  border-bottom: 1px solid #30312d;
+}
+
+.pedido-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 15px 0;
+  color: #8c8e86;
+}
+
+.pedido-vazio i {
+  font-size: 28px;
+  color: #a06c4d;
+  margin-bottom: 9px;
+}
+
+.pedido-vazio strong {
+  color: #d5d5ce;
+  font-size: 12px;
+}
+
+.pedido-vazio small {
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* ITEM */
+
+.pedido-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #292a27;
+}
+
+.pedido-item:last-of-type {
+  border-bottom: none;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-info strong {
+  color: #e8e7e1;
+  font-size: 11px;
+}
+
+.item-info small {
+  color: #92948c;
+  font-size: 10px;
+}
+
+.item-valor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-valor strong {
+  color: #ddab54;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.btn-remover {
+  border: none;
+  background: transparent;
+  color: #85877f;
+  font-size: 13px;
+  padding: 4px;
+}
+
+.btn-remover:hover {
+  color: #ddab54;
+}
+
+/* LIMPAR */
+
+.btn-limpar {
+  display: block;
+  margin-left: auto;
+  margin-top: 13px;
+  border: none;
+  background: transparent;
+  color: #a4a59e;
+  font-size: 10px;
+}
+
+.btn-limpar:hover {
+  color: #ddab54;
+}
+
+/* ESTATÍSTICAS */
+
+.resumo-estatisticas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid #30312d;
+}
+
+.resumo-estatisticas div {
+  display: flex;
+  justify-content: space-between;
+  color: #b2b3ac;
+  font-size: 14px;
+}
+
+.resumo-estatisticas strong {
+  color: #f0eee8;
+  font-size: 12px;
+}
+
+/* TOTAL */
+
+.resumo-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 19px 0 8px;
+}
+
+.resumo-total span {
+  color: #b8b9b2;
+  font-size: 12px;
+}
+
+.resumo-total strong {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* FRETE */
+
+.aviso-frete {
+  color: #999b93;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.aviso-frete i {
+  color: #ddab54;
+  margin-right: 5px;
+}
+
+/* BOTÃO */
+
+.btn-finalizar {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #20bd65;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn-finalizar:hover:not(:disabled) {
+  background: #17a957;
+}
+
+.btn-finalizar:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.btn-finalizar i {
+  margin-right: 7px;
+  font-size: 16px;
+}
+
+/* SEGURANÇA */
+
+.resumo-seguranca {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: #777970;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 13px;
+}
+
+.resumo-seguranca i {
+  color: #86b18d;
+}
+
+
+:host {
+  display: block;
+  position: sticky;
+  top: 15px;
+  align-self: start;
+  z-index: 100;
+}
+
+:host .resumo-card {
+  max-height: calc(100vh - 30px);
+  overflow-y: auto;
+}
+
+/* Scrollbar discreta do resumo */
+.resumo-card {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+/* Chrome, Edge e Safari */
+.resumo-card::-webkit-scrollbar {
+  width: 4px;
+}
+
+.resumo-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.resumo-card::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 10px;
+}
+
+/* Aparece discretamente ao passar o mouse */
+.resumo-card:hover {
+  scrollbar-color: rgba(31, 38, 30, 0.20) transparent;
+}
+
+.resumo-card:hover::-webkit-scrollbar-thumb {
+  background: rgba(31, 38, 30, 0.20);
+}
+
+.resumo-card:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 38, 30, 0.35);
+}

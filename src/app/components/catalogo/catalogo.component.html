@@ -1,0 +1,150 @@
+<div class="catalogo-container">
+
+  <!-- TÍTULO -->
+  <div class="catalogo-header">
+
+    <div>
+      <span class="section-label">NOSSO CATÁLOGO</span>
+
+      <h2>Escolha seus temperos</h2>
+
+      <p>
+        Selecione os produtos e informe a quantidade desejada.
+      </p>
+    </div>
+
+    <span class="total-produtos">
+      {{ produtos.length }} produtos
+    </span>
+
+  </div>
+
+  <!-- PESQUISA -->
+  <div class="pesquisa-container">
+
+    <i class="bi bi-search"></i>
+
+    <input
+      type="text"
+      [(ngModel)]="busca"
+      placeholder="Buscar tempero..."
+    >
+
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="produtos-grid">
+
+    <div
+      class="produto-card"
+      *ngFor="let produto of produtosFiltrados"
+    >
+
+      <!-- IMAGEM -->
+      <div class="produto-imagem">
+
+        <img
+          [src]="produto.imagem"
+          [alt]="produto.nome"
+          (error)="imagemIndisponivel($event)"
+        >
+
+        <div class="imagem-placeholder">
+          <img src="assets/img/sal.png">
+        </div>
+
+      </div>
+
+      <!-- INFORMAÇÕES -->
+      <div class="produto-info">
+
+        <div class="produto-nome-area">
+
+          <h3>{{ produto.nome }}</h3>
+
+          <span
+            class="produto-selecionado"
+            *ngIf="getQuantidade(produto.id) > 0"
+          >
+            <i class="bi bi-check-circle-fill"></i>
+          </span>
+
+        </div>
+
+        <p class="produto-descricao">
+          {{ produto.descricao }}
+        </p>
+
+        <div class="produto-preco">
+
+          {{ formatarMoeda(produto.preco) }}
+
+          <small>/ pote</small>
+
+        </div>
+
+        <!-- CONTROLE DE QUANTIDADE -->
+        <div class="quantidade-area">
+
+          <button
+            type="button"
+            class="btn-quantidade"
+            (click)="diminuir(produto)"
+            [disabled]="getQuantidade(produto.id) === 0"
+          >
+            <i class="bi bi-dash"></i>
+          </button>
+
+          <input
+            type="number"
+            min="0"
+            step="1"
+            [value]="getQuantidade(produto.id)"
+            (change)="alterarQuantidade(produto, $event)"
+          >
+
+          <button
+            type="button"
+            class="btn-quantidade"
+            (click)="adicionar(produto)"
+          >
+            <i class="bi bi-plus"></i>
+          </button>
+
+        </div>
+
+        <!-- SUBTOTAL DO PRODUTO -->
+        <div
+          class="produto-subtotal"
+          *ngIf="getQuantidade(produto.id) > 0"
+        >
+
+          Subtotal:
+
+          <strong>
+            {{ formatarMoeda(
+              getQuantidade(produto.id) * produto.preco
+            ) }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NENHUM PRODUTO -->
+  <div
+    class="sem-produtos"
+    *ngIf="produtosFiltrados.length === 0"
+  >
+
+    <i class="bi bi-search"></i>
+
+    <p>Nenhum tempero encontrado.</p>
+
+  </div>
+
+</div>

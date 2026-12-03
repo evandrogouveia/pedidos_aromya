@@ -1,0 +1,79 @@
+.app-container {
+    min-height: 100vh;
+    height: 100vh;
+    background: #1a251a;
+    color: #f5f5f5;
+    padding: 15px 35px;
+    overflow: auto;
+}
+
+/* CABEÇALHO */
+
+.app-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #555753;
+    margin-bottom: 30px;
+}
+
+.logo {
+    max-width: 220px;
+    max-height: 220px;
+    object-fit: contain;
+}
+
+.header-texts {
+    padding-left: 15px;
+}
+
+/* CONTEÚDO */
+
+.main-content {
+    margin: 0;
+}
+
+.catalog-area {
+    padding: 0 25px 0 0;
+}
+
+.summary-area {
+    padding: 0;
+}
+
+footer{
+    p{
+        font-size: 12px;
+        color: #aaaaaa;
+        text-align: center;
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 991px) {
+
+    .catalog-area {
+        padding: 0;
+    }
+
+    .summary-area {
+        margin-top: 25px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .app-container {
+        padding: 15px;
+    }
+
+    .logo-text strong {
+        font-size: 20px;
+    }
+
+    .header-info {
+        font-size: 11px;
+    }
+
+}

@@ -1,0 +1,126 @@
+<div id="formulario-cliente" class="cliente-card">
+  <h3>INFORME SEUS DADOS</h3>
+
+  <form #formCliente="ngForm">
+    <div class="row">
+      <div class="col-md-12 mb-3">
+        <label class="form-label">Nome ou Razão Social *</label>
+        <input type="text" class="form-control" name="razaoSocial" [(ngModel)]="cliente.razaoSocial"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">CPF ou CNPJ *</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          name="cpfCnpj" 
+          [(ngModel)]="cliente.cpfCnpj"
+          (ngModelChange)="atualizarDados()" 
+          [ngModelOptions]="{standalone: true}" 
+          mask="000.000.000-00||00.000.000/0000-00" 
+          [dropSpecialCharacters]="false"
+          required>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Telefone / WhatsApp *</label>
+        <input type="tel" class="form-control" name="telefone" [(ngModel)]="cliente.telefone"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}"
+           mask="(00) 0 0000-0000" [dropSpecialCharacters]="false"  required>
+      </div>
+
+      <div class="col-md-12 mb-3">
+        <label class="form-label">Nome do contato *</label>
+        <input type="text" class="form-control" name="nomeContato" [(ngModel)]="cliente.nomeContato"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <div class="col-md-12 mb-3">
+        <label class="form-label">E-mail *</label>
+        <input type="email" class="form-control" name="email" [(ngModel)]="cliente.email"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <div class="col-md-2 mb-3">
+        <label class="form-label">CEP *</label>
+        <input type="text" class="form-control" name="cep" [(ngModel)]="cliente.cep" (ngModelChange)="atualizarDados()"
+          [ngModelOptions]="{standalone: true}" (blur)="buscarCep()" mask="00000-000" [dropSpecialCharacters]="false" required>
+      </div>
+
+      <div class="col-md-10 mb-3">
+        <label class="form-label">Rua *</label>
+        <input type="text" class="form-control" name="logradouro" [(ngModel)]="cliente.logradouro" (ngModelChange)="atualizarDados()"
+          [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <div class="col-md-2 mb-3">
+        <label class="form-label">Número *</label>
+        <input type="text" class="form-control" name="numero" [(ngModel)]="cliente.numero"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <div class="col-md-5 mb-3">
+        <label class="form-label">Complemento</label>
+        <input type="text" class="form-control" name="complemento" [(ngModel)]="cliente.complemento"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}">
+      </div>
+
+      <div class="col-md-5 mb-3">
+        <label class="form-label">Bairro *</label>
+        <input type="text" class="form-control" name="bairro" [(ngModel)]="cliente.bairro"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <div class="col-md-10 mb-3">
+        <label class="form-label">Cidade *</label>
+        <input type="text" class="form-control" name="cidade" [(ngModel)]="cliente.cidade"
+          (ngModelChange)="atualizarDados()" [ngModelOptions]="{standalone: true}" required>
+      </div>
+
+      <div class="col-md-2 mb-3">
+        <label class="form-label">Estado *</label>
+        <select class="form-select" [(ngModel)]="cliente.estado" (ngModelChange)="atualizarDados()"
+          [ngModelOptions]="{standalone: true}" required>
+          <option value="">--</option>
+          <option value="AC">AC</option>
+          <option value="AL">AL</option>
+          <option value="AP">AP</option>
+          <option value="AM">AM</option>
+          <option value="BA">BA</option>
+          <option value="CE">CE</option>
+          <option value="DF">DF</option>
+          <option value="ES">ES</option>
+          <option value="GO">GO</option>
+          <option value="MA">MA</option>
+          <option value="MT">MT</option>
+          <option value="MS">MS</option>
+          <option value="MG">MG</option>
+          <option value="PA">PA</option>
+          <option value="PB">PB</option>
+          <option value="PR">PR</option>
+          <option value="PE">PE</option>
+          <option value="PI">PI</option>
+          <option value="RJ">RJ</option>
+          <option value="RN">RN</option>
+          <option value="RS">RS</option>
+          <option value="RO">RO</option>
+          <option value="RR">RR</option>
+          <option value="SC">SC</option>
+          <option value="SP">SP</option>
+          <option value="SE">SE</option>
+          <option value="TO">TO</option>
+        </select>
+      </div>
+
+      <div class="col-md-12 mb-3">
+        <label class="form-label">Observações</label>
+        <textarea class="form-control" name="observacoes" [(ngModel)]="cliente.observacoes"
+          (ngModelChange)="atualizarDados()" rows="3" [ngModelOptions]="{standalone: true}">
+      </textarea>
+      </div>
+
+    </div>
+  </form>
+  <p><i class="bi bi-shield-check"></i> Seus dados não serão compartilhados com terceiros</p>
+</div>

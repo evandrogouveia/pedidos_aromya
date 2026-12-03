@@ -1,0 +1,192 @@
+<div class="resumo-container">
+
+  <div class="resumo-card">
+
+    <!-- CABEÇALHO -->
+    <div class="resumo-header">
+
+      <div>
+        <span class="section-label">SEU CARRINHO</span>
+        <h2>Resumo do pedido</h2>
+      </div>
+
+      <div class="cart-icon">
+        <i class="bi bi-bag-check"></i>
+      </div>
+
+    </div>
+
+    <!-- PEDIDO MÍNIMO -->
+    <div class="pedido-minimo">
+
+      <div class="minimo-info">
+
+        <span>Pedido mínimo</span>
+
+        <strong>{{ pedidoMinimo }} potes</strong>
+
+      </div>
+
+      <div class="progress">
+
+        <div
+          class="progress-bar"
+          role="progressbar"
+          [style.width.%]="progresso"
+        ></div>
+
+      </div>
+
+      <div
+        class="minimo-mensagem"
+        [class.minimo-atingido]="faltaPedidoMinimo === 0"
+      >
+
+        <i
+          class="bi"
+          [ngClass]="faltaPedidoMinimo === 0
+            ? 'bi-check-circle-fill'
+            : 'bi-info-circle'"
+        ></i>
+
+        <span *ngIf="faltaPedidoMinimo > 0">
+          Faltam <strong>{{ faltaPedidoMinimo }}</strong>
+          potes para atingir o pedido mínimo.
+        </span>
+
+        <span *ngIf="faltaPedidoMinimo === 0">
+          Pedido mínimo atingido!
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- LISTA DE PRODUTOS -->
+    <div class="lista-pedido">
+
+      <div
+        class="pedido-vazio"
+        *ngIf="(pedido$ | async)?.length === 0"
+      >
+
+        <i class="bi bi-basket"></i>
+
+        <strong>Seu pedido está vazio</strong>
+
+        <small>
+          Adicione temperos ao catálogo para começar.
+        </small>
+
+      </div>
+
+      <ng-container *ngIf="pedido$ | async as itens">
+
+        <div
+          class="pedido-item"
+          *ngFor="let item of itens"
+        >
+
+          <div class="item-info">
+
+            <strong>{{ item.produto.nome }}</strong>
+
+            <small>
+              {{ item.quantidade }} potes ×
+              {{ formatarMoeda(item.produto.preco) }}
+            </small>
+
+          </div>
+
+          <div class="item-valor">
+
+            <strong>
+              {{ formatarMoeda(item.subtotal) }}
+            </strong>
+
+            <button
+              type="button"
+              class="btn-remover"
+              title="Remover produto"
+              (click)="removerProduto(item.produto.id)"
+            >
+              <i class="bi bi-trash3"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+        <button
+          *ngIf="itens.length > 0"
+          type="button"
+          class="btn-limpar"
+          (click)="limparPedido()"
+        >
+          <i class="bi bi-trash"></i>
+          Limpar pedido
+        </button>
+
+      </ng-container>
+
+    </div>
+
+    <!-- ESTATÍSTICAS -->
+    <div class="resumo-estatisticas">
+
+      <div>
+        <span>Total de potes</span>
+        <strong>{{ totalPotes }}</strong>
+      </div>
+
+      <div>
+        <span>Produtos diferentes</span>
+        <strong>{{ totalItens }}</strong>
+      </div>
+
+      <!--div>
+        <span>Caixas estimadas</span>
+        <strong>{{ totalCaixas }}</strong>
+      </div-->
+
+    </div>
+
+    <!-- TOTAL -->
+    <div class="resumo-total">
+
+      <span>Total dos produtos</span>
+
+      <strong>{{ formatarMoeda(subtotal) }}</strong>
+
+    </div>
+
+    <div class="aviso-frete">
+      <i class="bi bi-truck"></i>
+      Frete a combinar.
+    </div>
+    <div class="aviso-frete">
+      Envio: até 5 dias úteis
+    </div>
+
+    <!-- FINALIZAÇÃO -->
+    <button
+      type="button"
+      class="btn-finalizar"
+      [disabled]="totalPotes < 100"
+      (click)="finalizarPedido.emit()"
+    >
+      <i class="bi bi-whatsapp"></i>
+      Enviar pedido
+    </button>
+
+    <div class="resumo-seguranca">
+
+      <i class="bi bi-shield-check"></i>
+
+      Seus dados serão utilizados somente para processar o pedido.
+
+    </div>
+
+  </div>
+
+</div>
