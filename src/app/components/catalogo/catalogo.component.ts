@@ -21,6 +21,7 @@ export class CatalogoComponent implements OnInit {
     this.pedidoService.getProdutos().subscribe({
       next: (produtos) => {
         this.produtos = produtos;
+        console.log(produtos)
       },
       error: (erro) => {
         console.error('Erro ao carregar produtos:', erro);
