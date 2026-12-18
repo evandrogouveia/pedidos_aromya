@@ -24,35 +24,18 @@
 
     <i class="bi bi-search"></i>
 
-    <input
-      type="text"
-      [(ngModel)]="busca"
-      placeholder="Buscar tempero..."
-    >
+    <input type="text" [(ngModel)]="busca" placeholder="Buscar tempero...">
 
   </div>
 
   <!-- PRODUTOS -->
   <div class="produtos-grid">
 
-    <div
-      class="produto-card"
-      *ngFor="let produto of produtosFiltrados"
-    >
+    <div class="produto-card" *ngFor="let produto of produtosFiltrados">
 
       <!-- IMAGEM -->
       <div class="produto-imagem">
-
-        <img
-          [src]="produto.imagem"
-          [alt]="produto.nome"
-          (error)="imagemIndisponivel($event)"
-        >
-
-        <div class="imagem-placeholder">
-          <img src="assets/img/sal.png">
-        </div>
-
+        <img [src]="produto.imagem" [alt]="produto.nome" (error)="imagemIndisponivel($event)">
       </div>
 
       <!-- INFORMAÇÕES -->
@@ -62,10 +45,7 @@
 
           <h3>{{ produto.nome }} - <small>{{produto.qtd_gramas}}g</small></h3>
 
-          <span
-            class="produto-selecionado"
-            *ngIf="getQuantidade(produto.id) > 0"
-          >
+          <span class="produto-selecionado" *ngIf="getQuantidade(produto.id) > 0">
             <i class="bi bi-check-circle-fill"></i>
           </span>
 
@@ -86,44 +66,28 @@
         <!-- CONTROLE DE QUANTIDADE -->
         <div class="quantidade-area">
 
-          <button
-            type="button"
-            class="btn-quantidade"
-            (click)="diminuir(produto)"
-            [disabled]="getQuantidade(produto.id) === 0"
-          >
+          <button type="button" class="btn-quantidade" (click)="diminuir(produto)"
+            [disabled]="getQuantidade(produto.id) === 0">
             <i class="bi bi-dash"></i>
           </button>
 
-          <input
-            type="number"
-            min="0"
-            step="1"
-            [value]="getQuantidade(produto.id)"
-            (change)="alterarQuantidade(produto, $event)"
-          >
+          <input type="number" min="0" step="1" [value]="getQuantidade(produto.id)"
+            (change)="alterarQuantidade(produto, $event)">
 
-          <button
-            type="button"
-            class="btn-quantidade"
-            (click)="adicionar(produto)"
-          >
+          <button type="button" class="btn-quantidade" (click)="adicionar(produto)">
             <i class="bi bi-plus"></i>
           </button>
 
         </div>
 
         <!-- SUBTOTAL DO PRODUTO -->
-        <div
-          class="produto-subtotal"
-          *ngIf="getQuantidade(produto.id) > 0"
-        >
+        <div class="produto-subtotal" *ngIf="getQuantidade(produto.id) > 0">
 
           Subtotal:
 
           <strong>
             {{ formatarMoeda(
-              getQuantidade(produto.id) * produto.preco
+            getQuantidade(produto.id) * produto.preco
             ) }}
           </strong>
 
@@ -136,10 +100,7 @@
   </div>
 
   <!-- NENHUM PRODUTO -->
-  <div
-    class="sem-produtos"
-    *ngIf="produtosFiltrados.length === 0"
-  >
+  <div class="sem-produtos" *ngIf="produtosFiltrados.length === 0">
 
     <i class="bi bi-search"></i>
 
